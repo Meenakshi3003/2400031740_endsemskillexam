@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #preview {
+            margin-top: 10px;
+            max-width: 300px;
+            display: none;
+            border: 2px solid #ddd;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Upload an Image</h2>
+
+    <input type="file" accept="image/*" onchange="previewImage(event)">
+    
+    <br><br>
+
+    <img id="preview" />
+
+    <script>
+        function previewImage(event) {
+            const img = document.getElementById('preview');
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
